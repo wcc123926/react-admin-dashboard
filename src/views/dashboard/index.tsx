@@ -1,10 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Line, Pie } from '@ant-design/charts'
-import { ArrowUpOutlined, FireOutlined, TeamOutlined } from '@ant-design/icons'
-import { Card, Col, List, Row, Skeleton, Space, Statistic, Tag, Typography, theme } from 'antd'
+import {
+  ArrowUpOutlined,
+  FireOutlined,
+  TeamOutlined,
+  PhoneOutlined,
+  MailOutlined,
+  FileTextOutlined,
+  DollarOutlined,
+  ClockCircleOutlined,
+  UserOutlined,
+} from '@ant-design/icons'
+import { Card, Col, List, Row, Skeleton, Space, Statistic, Tag, Typography, theme, Avatar } from 'antd'
 import useConfigStore from '../../store/config'
 import type { DashboardStats } from '../../utils/mockData'
 import { getDashboardStats } from '../../utils/mockData'
+import type { CustomerActivity } from '../customers/types'
 import { CustomerStatus } from '../customers/types'
 
 const statusLabelMap: Record<CustomerStatus, string> = {
@@ -19,6 +30,48 @@ const statusColorMap: Record<CustomerStatus, string> = {
   [CustomerStatus.InProgress]: 'processing',
   [CustomerStatus.Active]: 'success',
   [CustomerStatus.Churned]: 'error',
+}
+
+const activityTypeIconMap: Record<CustomerActivity['type'], React.ReactNode> = {
+  call: <PhoneOutlined />,
+  email: <MailOutlined />,
+  note: <FileTextOutlined />,
+  deal: <DollarOutlined />,
+}
+
+const activityTypeColorMap: Record<CustomerActivity['type'], string> = {
+  call: '#1890ff',
+  email: '#52c41a',
+  note: '#faad14',
+  deal: '#722ed1',
+}
+
+
+
+const formatRelativeTime = (timestamp: string): string => {
+  const now = new Date()
+  const time = new Date(timestamp)
+  const diffMs = now.getTime() - time.getTime()
+  const diffMins = Math.floor(diffMs / (1000 * 60))
+  const diffHours = Math.floor(diffMs / (1000 * 60 * 60))
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+
+  if (diffMins < 1) return 'Just now'
+  if (diffMins < 60) return `${diffMins}m ago`
+  if (diffHours < 24) return `${diffHours}h ago`
+  if (diffDays === 1) return 'Yesterday'
+  if (diffDays < 7) return `${diffDays}d ago`
+  return time.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+const getCustomerName = (customerId: string): string => {
+  const customerMap: Record<string, string> = {
+    'CUS-1001': 'Acme Corp',
+    'CUS-1002': 'Nova Retail',
+    'CUS-1003': 'BrightPath Health',
+    'CUS-1004': 'Atlas Logistics',
+  }
+  return customerMap[customerId] || 'Unknown'
 }
 
 const DashboardPage = () => {
@@ -80,10 +133,11 @@ const DashboardPage = () => {
     },
   ]), [stats])
 
-  const metricCardStyle = {
+  const metricCardStyle: React.CSSProperties = {
     background: token.colorBgElevated,
     border: `1px solid ${token.colorBorderSecondary}`,
     borderRadius: token.borderRadiusLG,
+    minHeight: 120,
   }
 
   const chartThemeConfig = isDarkMode ? { theme: 'classicDark' } : { theme: 'classic' }
@@ -181,15 +235,42 @@ const DashboardPage = () => {
               renderItem={activity => (
                 <List.Item>
                   <List.Item.Meta
+                    avatar={
+                      <Avatar
+                        size={32}
+                        style={{
+                          backgroundColor: activityTypeColorMap[activity.type],
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                        icon={activityTypeIconMap[activity.type]}
+                      />
+                    }
                     title={
-                      <Space>
+                      <Space wrap size={[8, 4]}>
                         <Typography.Text strong>{activity.summary}</Typography.Text>
                         {activity.statusAfter && (
-                          <Tag color={statusColorMap[activity.statusAfter]}>{statusLabelMap[activity.statusAfter]}</Tag>
+                          <Tag
+                            color={statusColorMap[activity.statusAfter]}
+                            style={{ margin: 0 }}
+                          >
+                            {statusLabelMap[activity.statusAfter]}
+                          </Tag>
                         )}
                       </Space>
                     }
-                    description={`${activity.actor} · ${new Date(activity.timestamp).toLocaleString()}`}
+                    description={
+                      <Space wrap size={[8, 4]} style={{ fontSize: 12, color: token.colorTextSecondary }}>
+                        <span>{activity.actor}</span>
+                        <span>·</span>
+                        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                          {getCustomerName(activity.customerId)}
+                        </Typography.Text>
+                        <span>·</span>
+                        <span>{formatRelativeTime(activity.timestamp)}</span>
+                      </Space>
+                    }
                   />
                 </List.Item>
               )}
@@ -203,21 +284,48 @@ const DashboardPage = () => {
                 {
                   title: 'Follow-up Reminder',
                   description: 'Four prospects have been idle for over 7 days. Reach out soon to improve conversion.',
+                  icon: <ClockCircleOutlined style={{ color: '#faad14' }} />,
                 },
                 {
                   title: 'Expansion Opportunity',
                   description: 'Atlas Logistics active usage grew 32%. Consider pitching an upgraded plan.',
+                  icon: <ArrowUpOutlined style={{ color: '#52c41a' }} />,
                 },
                 {
                   title: 'Renewal Alert',
                   description: 'Two enterprise contracts expire within 30 days. Prepare renewal strategies.',
+                  icon: <DollarOutlined style={{ color: '#1890ff' }} />,
+                },
+                {
+                  title: 'Churn Risk',
+                  description: 'One customer showing declining engagement. Proactive check-in recommended.',
+                  icon: <FireOutlined style={{ color: '#ff4d4f' }} />,
+                },
+                {
+                  title: 'Training Opportunity',
+                  description: 'Three new team members added last week. Schedule onboarding sessions.',
+                  icon: <UserOutlined style={{ color: '#722ed1' }} />,
                 },
               ]}
               renderItem={item => (
                 <List.Item>
                   <List.Item.Meta
+                    avatar={
+                      <Avatar
+                        size={32}
+                        style={{
+                          backgroundColor: token.colorBgElevated,
+                          border: `1px solid ${token.colorBorderSecondary}`,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        {item.icon}
+                      </Avatar>
+                    }
                     title={<Typography.Text strong>{item.title}</Typography.Text>}
-                    description={item.description}
+                    description={<Typography.Text type="secondary">{item.description}</Typography.Text>}
                   />
                 </List.Item>
               )}
