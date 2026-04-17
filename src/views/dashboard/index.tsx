@@ -137,7 +137,6 @@ const DashboardPage = () => {
     background: token.colorBgElevated,
     border: `1px solid ${token.colorBorderSecondary}`,
     borderRadius: token.borderRadiusLG,
-    minHeight: 120,
   }
 
   const chartThemeConfig = isDarkMode ? { theme: 'classicDark' } : { theme: 'classic' }
@@ -152,15 +151,17 @@ const DashboardPage = () => {
         {metricCards.map(card => (
           <Col key={card.title} xs={24} sm={12} lg={6}>
             <Card styles={{ body: { padding: 16 } }} style={metricCardStyle}>
-              <Space align="start">
-                {card.icon}
-                <Statistic
-                  title={card.title}
-                  value={card.value}
-                  prefix={card.prefix}
-                  suffix={card.suffix}
-                  valueStyle={{ color: token.colorText }}
-                />
+              <Space align="start" style={{ width: '100%', justifyContent: 'space-between' }}>
+                <Space align="start">
+                  {card.icon}
+                  <Statistic
+                    title={card.title}
+                    value={card.value}
+                    prefix={card.prefix}
+                    suffix={card.suffix}
+                    valueStyle={{ color: token.colorText }}
+                  />
+                </Space>
               </Space>
               <Typography.Text style={{ color: token.colorTextSecondary }}>{card.trend}</Typography.Text>
             </Card>
@@ -240,9 +241,6 @@ const DashboardPage = () => {
                         size={32}
                         style={{
                           backgroundColor: activityTypeColorMap[activity.type],
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
                         }}
                         icon={activityTypeIconMap[activity.type]}
                       />
@@ -251,10 +249,7 @@ const DashboardPage = () => {
                       <Space wrap size={[8, 4]}>
                         <Typography.Text strong>{activity.summary}</Typography.Text>
                         {activity.statusAfter && (
-                          <Tag
-                            color={statusColorMap[activity.statusAfter]}
-                            style={{ margin: 0 }}
-                          >
+                          <Tag color={statusColorMap[activity.statusAfter]}>
                             {statusLabelMap[activity.statusAfter]}
                           </Tag>
                         )}
@@ -284,27 +279,32 @@ const DashboardPage = () => {
                 {
                   title: 'Follow-up Reminder',
                   description: 'Four prospects have been idle for over 7 days. Reach out soon to improve conversion.',
-                  icon: <ClockCircleOutlined style={{ color: '#faad14' }} />,
+                  icon: <ClockCircleOutlined />,
+                  iconColor: '#faad14',
                 },
                 {
                   title: 'Expansion Opportunity',
                   description: 'Atlas Logistics active usage grew 32%. Consider pitching an upgraded plan.',
-                  icon: <ArrowUpOutlined style={{ color: '#52c41a' }} />,
+                  icon: <ArrowUpOutlined />,
+                  iconColor: '#52c41a',
                 },
                 {
                   title: 'Renewal Alert',
                   description: 'Two enterprise contracts expire within 30 days. Prepare renewal strategies.',
-                  icon: <DollarOutlined style={{ color: '#1890ff' }} />,
+                  icon: <DollarOutlined />,
+                  iconColor: '#1890ff',
                 },
                 {
                   title: 'Churn Risk',
                   description: 'One customer showing declining engagement. Proactive check-in recommended.',
-                  icon: <FireOutlined style={{ color: '#ff4d4f' }} />,
+                  icon: <FireOutlined />,
+                  iconColor: '#ff4d4f',
                 },
                 {
                   title: 'Training Opportunity',
                   description: 'Three new team members added last week. Schedule onboarding sessions.',
-                  icon: <UserOutlined style={{ color: '#722ed1' }} />,
+                  icon: <UserOutlined />,
+                  iconColor: '#722ed1',
                 },
               ]}
               renderItem={item => (
@@ -314,11 +314,8 @@ const DashboardPage = () => {
                       <Avatar
                         size={32}
                         style={{
-                          backgroundColor: token.colorBgElevated,
-                          border: `1px solid ${token.colorBorderSecondary}`,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
+                          backgroundColor: item.iconColor + '15',
+                          color: item.iconColor,
                         }}
                       >
                         {item.icon}

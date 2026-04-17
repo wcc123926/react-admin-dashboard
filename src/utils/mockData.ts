@@ -70,14 +70,15 @@ const seededCustomers: Customer[] = [
 
 let customers = [...seededCustomers]
 
-let activities: CustomerActivity[] = [
+const now = new Date()
+const activities: CustomerActivity[] = [
   {
     id: 'ACT-10',
     customerId: 'CUS-1001',
     actor: 'Jamie Lee',
     type: 'email',
     summary: 'Sent quarterly usage report and upsell proposal for premium features.',
-    timestamp: '2024-11-25T14:30:00Z',
+    timestamp: new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString(),
     statusAfter: CustomerStatus.Active,
   },
   {
@@ -86,7 +87,7 @@ let activities: CustomerActivity[] = [
     actor: 'Iris Chen',
     type: 'call',
     summary: 'Discovery call about automation workflow needs. Customer showed strong interest in API integrations.',
-    timestamp: '2024-11-25T11:00:00Z',
+    timestamp: new Date(now.getTime() - 5 * 60 * 60 * 1000).toISOString(),
     statusAfter: CustomerStatus.InProgress,
   },
   {
@@ -95,7 +96,7 @@ let activities: CustomerActivity[] = [
     actor: 'Jamie Lee',
     type: 'note',
     summary: 'Added HIPAA compliance requirements to customer profile. Follow-up scheduled for next week to discuss pricing.',
-    timestamp: '2024-11-24T16:45:00Z',
+    timestamp: new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString(),
     statusAfter: CustomerStatus.Prospect,
   },
   {
@@ -104,7 +105,7 @@ let activities: CustomerActivity[] = [
     actor: 'Marco Díaz',
     type: 'email',
     summary: 'Shared regional rollout success metrics. Customer agreed to upgrade to 50-user plan in Q1.',
-    timestamp: '2024-11-24T10:20:00Z',
+    timestamp: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     statusAfter: CustomerStatus.Active,
   },
   {
@@ -113,53 +114,8 @@ let activities: CustomerActivity[] = [
     actor: 'Alex Morgan',
     type: 'call',
     summary: 'Initial qualification call completed. Budget range confirmed at $1.5K-$2.5K/month.',
-    timestamp: '2024-11-23T15:00:00Z',
+    timestamp: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     statusAfter: CustomerStatus.InProgress,
-  },
-  {
-    id: 'ACT-5',
-    customerId: 'CUS-1001',
-    actor: 'Jamie Lee',
-    type: 'deal',
-    summary: 'Renewed enterprise contract for another 12 months. Added 10 additional users and SSO integration.',
-    timestamp: '2024-11-22T09:00:00Z',
-    statusAfter: CustomerStatus.Active,
-  },
-  {
-    id: 'ACT-4',
-    customerId: 'CUS-1003',
-    actor: 'Nina Patel',
-    type: 'email',
-    summary: 'Sent HIPAA compliance documentation and security questionnaire. Waiting for legal review.',
-    timestamp: '2024-11-21T13:15:00Z',
-    statusAfter: CustomerStatus.Prospect,
-  },
-  {
-    id: 'ACT-3',
-    customerId: 'CUS-1004',
-    actor: 'Marco Díaz',
-    type: 'note',
-    summary: 'Usage analytics show 32% growth in active users this month. Perfect timing for upsell conversation.',
-    timestamp: '2024-11-20T11:30:00Z',
-    statusAfter: CustomerStatus.Active,
-  },
-  {
-    id: 'ACT-2',
-    customerId: 'CUS-1002',
-    actor: 'Iris Chen',
-    type: 'note',
-    summary: 'Website sign-up converted from referral. Current CRM lacks workflow automation capabilities.',
-    timestamp: '2024-11-19T17:45:00Z',
-    statusAfter: CustomerStatus.Prospect,
-  },
-  {
-    id: 'ACT-1',
-    customerId: 'CUS-1001',
-    actor: 'Jamie Lee',
-    type: 'call',
-    summary: 'Quarterly business review completed. Discussed roadmap items and feature requests.',
-    timestamp: '2024-11-18T14:00:00Z',
-    statusAfter: CustomerStatus.Active,
   },
 ]
 
