@@ -46,12 +46,7 @@ const activityTypeColorMap: Record<CustomerActivity['type'], string> = {
   deal: '#722ed1',
 }
 
-const activityTypeLabelMap: Record<CustomerActivity['type'], string> = {
-  call: 'Call',
-  email: 'Email',
-  note: 'Note',
-  deal: 'Deal',
-}
+
 
 const formatRelativeTime = (timestamp: string): string => {
   const now = new Date()
@@ -234,93 +229,56 @@ const DashboardPage = () => {
 
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={12}>
-          <Card
-            title="Recent Activity / 最近动态"
-            extra={
-              <Typography.Link type="secondary" style={{ fontSize: 12 }}>
-                View All
-              </Typography.Link>
-            }
-            styles={{ body: { padding: '8px 24px 24px 24px' } }}
-          >
+          <Card title="Recent Activity">
             <List
               dataSource={stats?.recentActivities ?? []}
-              renderItem={activity => {
-                const customerName = getCustomerName(activity.customerId)
-                const relativeTime = formatRelativeTime(activity.timestamp)
-
-                return (
-                  <List.Item
-                    style={{
-                      padding: '16px 0',
-                      borderBottom: `1px solid ${token.colorBorderSecondary}`,
-                    }}
-                  >
-                    <List.Item.Meta
-                      avatar={
-                        <Avatar
-                          size={40}
-                          style={{
-                            backgroundColor: activityTypeColorMap[activity.type],
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                          icon={activityTypeIconMap[activity.type]}
-                        />
-                      }
-                      title={
-                        <Space wrap size={[8, 4]} style={{ width: '100%' }}>
-                          <Typography.Text strong style={{ fontSize: 14 }}>
-                            {activity.summary}
-                          </Typography.Text>
-                          <Space size={4}>
-                            {activity.statusAfter && (
-                              <Tag
-                                color={statusColorMap[activity.statusAfter]}
-                                style={{ margin: 0, fontSize: 11 }}
-                              >
-                                {statusLabelMap[activity.statusAfter]}
-                              </Tag>
-                            )}
-                            <Tag color="default" style={{ margin: 0, fontSize: 11 }}>
-                              {activityTypeLabelMap[activity.type]}
-                            </Tag>
-                          </Space>
-                        </Space>
-                      }
-                      description={
-                        <Space wrap size={[8, 4]} style={{ fontSize: 12, color: token.colorTextSecondary }}>
-                          <Space size={4}>
-                            <UserOutlined />
-                            <span>{activity.actor}</span>
-                          </Space>
-                          <span>·</span>
-                          <Typography.Text
-                            type="secondary"
-                            style={{ fontSize: 12, fontWeight: 500 }}
+              renderItem={activity => (
+                <List.Item>
+                  <List.Item.Meta
+                    avatar={
+                      <Avatar
+                        size={32}
+                        style={{
+                          backgroundColor: activityTypeColorMap[activity.type],
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                        icon={activityTypeIconMap[activity.type]}
+                      />
+                    }
+                    title={
+                      <Space wrap size={[8, 4]}>
+                        <Typography.Text strong>{activity.summary}</Typography.Text>
+                        {activity.statusAfter && (
+                          <Tag
+                            color={statusColorMap[activity.statusAfter]}
+                            style={{ margin: 0 }}
                           >
-                            {customerName}
-                          </Typography.Text>
-                          <span>·</span>
-                          <Space size={4}>
-                            <ClockCircleOutlined />
-                            <span>{relativeTime}</span>
-                          </Space>
-                        </Space>
-                      }
-                    />
-                  </List.Item>
-                )
-              }}
+                            {statusLabelMap[activity.statusAfter]}
+                          </Tag>
+                        )}
+                      </Space>
+                    }
+                    description={
+                      <Space wrap size={[8, 4]} style={{ fontSize: 12, color: token.colorTextSecondary }}>
+                        <span>{activity.actor}</span>
+                        <span>·</span>
+                        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                          {getCustomerName(activity.customerId)}
+                        </Typography.Text>
+                        <span>·</span>
+                        <span>{formatRelativeTime(activity.timestamp)}</span>
+                      </Space>
+                    }
+                  />
+                </List.Item>
+              )}
             />
           </Card>
         </Col>
         <Col xs={24} lg={12}>
-          <Card
-            title="Health Insights"
-            styles={{ body: { padding: '8px 24px 24px 24px' } }}
-          >
+          <Card title="Health Insights">
             <List
               dataSource={[
                 {
@@ -350,41 +308,24 @@ const DashboardPage = () => {
                 },
               ]}
               renderItem={item => (
-                <List.Item
-                  style={{
-                    padding: '16px 0',
-                    borderBottom: `1px solid ${token.colorBorderSecondary}`,
-                  }}
-                >
+                <List.Item>
                   <List.Item.Meta
                     avatar={
                       <Avatar
-                        size={40}
+                        size={32}
                         style={{
                           backgroundColor: token.colorBgElevated,
                           border: `1px solid ${token.colorBorderSecondary}`,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: 16,
                         }}
                       >
                         {item.icon}
                       </Avatar>
                     }
-                    title={
-                      <Typography.Text strong style={{ fontSize: 14 }}>
-                        {item.title}
-                      </Typography.Text>
-                    }
-                    description={
-                      <Typography.Text
-                        type="secondary"
-                        style={{ fontSize: 12, lineHeight: 1.5 }}
-                      >
-                        {item.description}
-                      </Typography.Text>
-                    }
+                    title={<Typography.Text strong>{item.title}</Typography.Text>}
+                    description={<Typography.Text type="secondary">{item.description}</Typography.Text>}
                   />
                 </List.Item>
               )}
